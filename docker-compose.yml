@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - maven-cache:/root/.m2
+    command: java -jar target/api2spec-fixture-spring-0.1.0.jar
+
+  dev:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - maven-cache:/root/.m2
+    command: sh
+    stdin_open: true
+    tty: true
+
+volumes:
+  maven-cache:
