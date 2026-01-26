@@ -1,6 +1,7 @@
 package com.api2spec.fixture.controller;
 
 import com.api2spec.fixture.model.Post;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -27,7 +28,16 @@ public class PostController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Post create(@RequestBody Post post) {
+    public Post create(@Valid @RequestBody Post post) {
         return new Post(1, post.userId(), post.title(), post.body());
     }
+
+    @PutMapping("/{id}")
+    public Post update(@PathVariable int id, @Valid @RequestBody Post post) {
+        return new Post(id, post.userId(), post.title(), post.body());
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable int id) {}
 }

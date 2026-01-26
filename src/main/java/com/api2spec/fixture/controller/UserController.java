@@ -1,10 +1,11 @@
 package com.api2spec.fixture.controller;
 
+import com.api2spec.fixture.model.Post;
 import com.api2spec.fixture.model.User;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/users")
@@ -25,12 +26,12 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public User create(@RequestBody User user) {
+    public User create(@Valid @RequestBody User user) {
         return new User(1, user.name(), user.email());
     }
 
     @PutMapping("/{id}")
-    public User update(@PathVariable int id, @RequestBody User user) {
+    public User update(@PathVariable int id, @Valid @RequestBody User user) {
         return new User(id, user.name(), user.email());
     }
 
@@ -39,7 +40,7 @@ public class UserController {
     public void delete(@PathVariable int id) {}
 
     @GetMapping("/{userId}/posts")
-    public List<Map<String, Object>> userPosts(@PathVariable int userId) {
-        return List.of(Map.of("id", 1, "userId", userId, "title", "Post"));
+    public List<Post> userPosts(@PathVariable int userId) {
+        return List.of(new Post(1, userId, "Post", "Post body"));
     }
 }

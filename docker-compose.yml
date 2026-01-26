@@ -19,5 +19,13 @@ services:
     stdin_open: true
     tty: true
 
+  test:
+    build: .
+    volumes:
+      - .:/app
+      - maven-cache:/root/.m2
+    working_dir: /app
+    command: mvn test
+
 volumes:
   maven-cache:
